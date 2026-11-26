@@ -3,8 +3,11 @@
 This separate installation target exposes three operations on saved explicit
 finite models: `evaluate-record`, `verify-ambiguity`, and `check-capability`.
 It retains the baseline's identity-binding semantics and adds strict input,
-versioned external context and bounded processing. The existing
-`witnessability-research` package and its source-pinned replay are unchanged.
+versioned external context and bounded processing. A second semantics,
+`finite-joint-group-1`, declares a binding group by generators that permute
+atoms inside domains and analyses the supports saturated by that group. The
+existing `witnessability-research` package and its source-pinned replay are
+unchanged.
 
 The distribution `witnessability-research-checker`, import package
 `witnessability_checker`, and executable `witnessability-checker` are provisional
@@ -29,6 +32,16 @@ change the declared observation relation or admissible alternatives with an
 explicit justification. Renaming a field, adding a digest, or changing admission
 without declaring a different scope does not resolve raw ambiguity.
 
+The `group-swap` control declares a binding group. False history `to-A`
+produces entry `A` and true `to-B` produces entry `B`, but the observation
+does not check which transaction an entry belongs to, so one generator
+exchanges the two atoms. Saturation gives both histories the support {A, B},
+so record `A` is `UNRESOLVED`. The same model with no generators
+(`group-trivial`) returns `FALSE` for that record. Identity-binding inputs
+produce the same full reports as implementation `0.2.0.dev1` except for the
+field `versions.implementation_version` (`tests/test_identity_regression.py`
+for the fixtures; the CI driver also replays the C1 pairing's inputs).
+
 ## Install and run
 
 Use Python 3.12 or later. Build/install this directory as its own project, not
@@ -38,7 +51,7 @@ can use:
 ```sh
 python -m pip wheel --no-deps --no-build-isolation ./standalone -w /tmp/checker-wheels
 python -m venv /tmp/checker-env
-/tmp/checker-env/bin/python -m pip install --no-index --no-deps /tmp/checker-wheels/witnessability_research_checker-0.2.0.dev1-py3-none-any.whl
+/tmp/checker-env/bin/python -m pip install --no-index --no-deps /tmp/checker-wheels/witnessability_research_checker-0.2.0.dev2-py3-none-any.whl
 ```
 
 The exact wheel name and actual build versions are retained with the candidate.

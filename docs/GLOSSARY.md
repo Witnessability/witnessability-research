@@ -10,14 +10,17 @@ premises and processing outcome before defining a partial mapping.
 ## This finite checker
 
 The [contract](../standalone/CONTRACT.md) names schema
-`wresearch-checker-input-1`, semantics `finite-joint-identity-1` and admission
-policy `declared-model/1`. Only raw scope and identity binding are implemented.
+`wresearch-checker-input-1`, semantics `finite-joint-identity-1` and
+`finite-joint-group-1`, and admission policy `declared-model/1`. Only raw scope
+is implemented. Binding is the identity or a declared group of permutations
+inside domains.
 
 | Term | Meaning here |
 | --- | --- |
 | `TRUE` / `FALSE` | The compatible-history set is nonempty and all its histories respectively satisfy / falsify the declared claim. |
 | `UNRESOLVED` | Compatible histories with both claim truth values exist. |
 | `OUTSIDE_MODEL` | No declared history can expose the record. This identifies neither factual falsity nor which real premise failed. |
+| Binding group | Permutations of atoms inside domains that the observation cannot tell apart. Supports are saturated by the group, so records in one orbit receive the same verdict. |
 | Raw capability | Every opposite-truth pair has disjoint exposure in the declared model. It is a global property, unlike one record's verdict. |
 | Valid ambiguity certificate | Two supplied opposite-truth histories expose the same record under allowed faults and the expected context. It establishes ambiguity for that record, not completeness of real-world capture. |
 | Admission | A caller acknowledges applicability under `declared-model/1`. This checks neither signatures nor a producer's trustworthiness. |

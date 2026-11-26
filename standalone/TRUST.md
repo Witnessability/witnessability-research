@@ -19,8 +19,12 @@ remain shared: this is not an independently authored implementation.
 `common` provides errors, work accounting and canonical hashing; `validation`
 provides bounded JSON/type/shape checks; `model` provides validated representation,
 normalization and model fields; `context` provides versions, policy and external
-pin bindings. These helpers contain no finite-model search, experimental trace
-construction or store simulation. `verify` must not import `analysis`, the old
+pin bindings. Under `finite-joint-group-1`, normalization in `model` also closes
+each declared support under the declared generators. That closure applies
+permutations to explicit records; it enumerates no fault replacements and
+searches for no witness. The verifier checks a witness's honest record against
+the saturated support it produces. These helpers contain no finite-model search,
+experimental trace construction or store simulation. `verify` must not import `analysis`, the old
 `finite.py`, `experiment`, `store`, optimizers or research adapters. Importing a
 module that contains search routines would violate this boundary even if that
 search were not called. `capability_command` constructs a certificate from the
@@ -60,7 +64,7 @@ processing failure, never a mathematical answer.
 | Intended model and claim | Checks their representation and pins; does not prove the model describes the real system or that the truth map is factually correct |
 | Complete declared alternatives | Analyses every relevant declared alternative; does not prove omitted real histories impossible |
 | Honest supports and faults | Enforces the declared finite relation and downward-closed family; does not establish actual fault independence or capture reliability |
-| Identity/binding interpretation | Supports identity binding only; does not infer real object/run/epoch/fence correspondence from labels |
+| Identity/binding interpretation | Supports identity binding and declared groups of permutations inside domains; does not infer real object/run/epoch/fence correspondence from labels or justify the declared group |
 | Trusted expected context | Detects substitution relative to supplied external pins; cannot make pins trustworthy if attacker-controlled alongside inputs |
 | Code integrity | Logs/wheel hashes identify reviewed bytes; execution additionally trusts that those bytes are what the runtime loaded |
 | Admission | Checks explicit acknowledgement under `declared-model/1`; does not authenticate a producer or validate a real receipt |

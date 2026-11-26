@@ -42,6 +42,65 @@ Allowed faults are {}, {a}, {b}; the family is downward closed. Record 10
 comes from f by fault {a} and from t by fault {b}; it is UNRESOLVED and raw
 capability is false. Each supplied honest observation is in its joint support.
 
+## Group-binding controls (semantics finite-joint-group-1)
+
+Prepared 2026-11-26, before any of these fixture files was evaluated. A swap
+model with the structure of `group-swap` and different labels was evaluated
+once during development before this section was written. The labels of
+`group-swap` and `group-trivial` were renamed after their first evaluation;
+their structure and the expectations below are unchanged. Expectations follow
+the saturation rule in `CONTRACT.md`: each declared support is replaced by the
+union of its records' orbits under the declared generators, and the identity
+criteria then apply unchanged. The anchor models are the example of
+`papers/claim-adjudication-v0.7/supplement/ANCHOR-EXAMPLE.md`.
+
+### group-swap and group-trivial (one coordinate `entry`; no faults)
+
+Alphabet {none, A, B}. The claim holds unless an entry belongs to transaction
+A: true `no-entry` has honest support {none}, false `to-A` has {A} and true
+`to-B` has {B}. In `group-swap` one generator exchanges A and B, as in the
+preprint's example of an observation that does not check which transaction an
+entry belongs to. The saturated supports are no-entry={none}, to-A={A, B} and
+to-B={B, A}. `group-trivial` declares the same model with no generators, so
+its supports are unchanged.
+
+| Record | group-swap | group-trivial |
+|---|---|---|
+| A | UNRESOLVED (to-A, to-B) | FALSE (to-A) |
+| B | UNRESOLVED (to-A, to-B) | TRUE (to-B) |
+| none | TRUE (no-entry) | TRUE (no-entry) |
+
+Raw capability is false for `group-swap` and true for `group-trivial`. The
+first `group-swap` collision is to-A against to-B at record A, both honest
+records A, both faults empty, because to-B's saturated support lists its
+declared B before A.
+
+### group-anchor-diagonal (coordinates d1, d2, anchor; alphabets {0,1}; no faults)
+
+False h0 has honest 000 and true h1 has honest 110. One generator flips all
+three coordinates at once. Saturated supports: h0={000, 111}, h1={110, 001}.
+The two orbits are disjoint, so raw capability is true. Record 111 is FALSE
+(h0), 001 is TRUE (h1) and 100 is OUTSIDE_MODEL: its orbit {100, 011} meets
+neither support.
+
+### group-anchor-diagonal-one-fault
+
+The same model with faults {}, {d1}, {d2}, {anchor}. Record 100 comes from 000
+by fault {d1} and from 110 by fault {d2}: UNRESOLVED (h0, h1). Its orbit-mate
+011 comes from 111 by {d1} and from 001 by {d2}: also UNRESOLVED. Raw
+capability is false; the first collision is 000 with {d1} against 110 with
+{d2} at 100. A certificate at 011 with witnesses (h0, 111, {d1}) and
+(h1, 001, {d2}) is valid although neither honest record is declared: both are
+in the saturated supports. With h0's honest record 000 instead, the witness is
+invalid, because 000 and 011 differ in {d2, anchor}.
+
+### group-anchor-product
+
+Three generators flip one coordinate each. Each support saturates to all
+eight records. With only the empty fault, record 000 is UNRESOLVED (h0, h1)
+and raw capability is false; the first collision is at 000 with honest records
+000 and 000.
+
 ## Processing expectations (not mathematical verdicts)
 
 - A mismatched externally supplied model, claim, record, policy or context pin

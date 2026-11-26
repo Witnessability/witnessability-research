@@ -33,8 +33,14 @@ jobs:
         run: python -m pip install --disable-pip-version-check pip==26.2.2 setuptools==84.1.0 wheel==0.48.0
       - name: Check standalone installation and bounded consistency offline
         run: make check-standalone PYTHON=python
+      - name: Check out the Checker commit pinned by the C1 pairing
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5, checked 2026-10-25
+        with:
+          ref: 4a37199f2a59b7ecd97055cfc1af5cb787a76265
+          path: pinned-checker-c1
+          persist-credentials: false
       - name: Reproduce the three pinned C1 event-absence cases
-        run: python interop/event-absence-c1-checker/run.py --out runs/event-absence-c1
+        run: python interop/event-absence-c1-checker/run.py --checker-root pinned-checker-c1 --out runs/event-absence-c1
       - name: Reproduce pinned Restoration Evidence review
         run: |
           review_dir=$(mktemp -d)

@@ -1,0 +1,231 @@
+{
+  "implementation_version": "0.2.0.dev1",
+  "reports": {
+    "capability alternative-faults": {
+      "argv": [
+        "check-capability",
+        "--model",
+        "alternative-faults.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "alternative-faults.capability.expected.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"not_applicable_raw_scope\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"758f2672dbf5206b6143b3514a93694730c1fae89571b1f5945bbe63fb072314\", \"model\": \"36035156f4a8ef8b5ca4d62b867de36b49847cdfe8ed4d4bbed836011ddbec2d\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"exact-opposite-truth-disagreement-union-criterion\", \"operation\": \"check-capability\", \"pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"758f2672dbf5206b6143b3514a93694730c1fae89571b1f5945bbe63fb072314\", \"model\": \"36035156f4a8ef8b5ca4d62b867de36b49847cdfe8ed4d4bbed836011ddbec2d\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"result\": {\"capability\": false, \"certificate\": {\"pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"758f2672dbf5206b6143b3514a93694730c1fae89571b1f5945bbe63fb072314\", \"model\": \"36035156f4a8ef8b5ca4d62b867de36b49847cdfe8ed4d4bbed836011ddbec2d\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"97a8223dff77eea8cd38cc7fcd2e45c4eaca52ef021e6362b860f4d6c4187d17\"}, \"record\": [\"1\", \"0\"], \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\", \"witnesses\": [{\"fault\": [\"a\"], \"history\": \"f\", \"honest\": [\"0\", \"0\"]}, {\"fault\": [\"b\"], \"history\": \"t\", \"honest\": [\"1\", \"1\"]}]}, \"collision\": {\"faults\": [[\"a\"], [\"b\"]], \"histories\": [\"f\", \"t\"], \"honest_records\": [[\"0\", \"0\"], [\"1\", \"1\"]], \"record\": [\"1\", \"0\"]}}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 322}\n"
+    },
+    "capability mixed": {
+      "argv": [
+        "check-capability",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.capability.expected.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"not_applicable_raw_scope\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"exact-opposite-truth-disagreement-union-criterion\", \"operation\": \"check-capability\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"result\": {\"capability\": false, \"certificate\": {\"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"record\": [\"0\"], \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\", \"witnesses\": [{\"fault\": [], \"history\": \"f\", \"honest\": [\"0\"]}, {\"fault\": [], \"history\": \"t\", \"honest\": [\"0\"]}]}, \"collision\": {\"faults\": [[], []], \"histories\": [\"f\", \"t\"], \"honest_records\": [[\"0\"], [\"0\"]], \"record\": [\"0\"]}}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 294}\n"
+    },
+    "capability separated": {
+      "argv": [
+        "check-capability",
+        "--model",
+        "separated.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "separated.capability.expected.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"not_applicable_raw_scope\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"e11ac4eccbdf85b6e41d3a47a47988b198ee996aa75f8789d2ae215d2f98de29\", \"model\": \"f0cc4633dcf23c76e12ec65923cb742a8958ca5104932dc6d532d0ae46b35fe0\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"exact-opposite-truth-disagreement-union-criterion\", \"operation\": \"check-capability\", \"pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"e11ac4eccbdf85b6e41d3a47a47988b198ee996aa75f8789d2ae215d2f98de29\", \"model\": \"f0cc4633dcf23c76e12ec65923cb742a8958ca5104932dc6d532d0ae46b35fe0\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\"}, \"result\": {\"capability\": true, \"certificate\": null, \"collision\": null}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 225}\n"
+    },
+    "error pin mismatch": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.1.expected.json",
+        "--record",
+        "mixed.0.record.json"
+      ],
+      "exit_code": 4,
+      "stderr": "pin_mismatch: request does not match external expected pins\n",
+      "stdout": "{\"admission\": {\"status\": \"not_checked\"}, \"completion\": \"not_completed\", \"error\": \"request does not match external expected pins\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": null, \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"result\": null, \"scope\": \"raw\", \"status\": \"pin_mismatch\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 277}\n"
+    },
+    "error unsupported scope": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.0.expected.json",
+        "--record",
+        "mixed.0.record.json",
+        "--scope",
+        "admitted-only"
+      ],
+      "exit_code": 3,
+      "stderr": "unsupported: only the raw capability/observation scope is implemented\n",
+      "stdout": "{\"admission\": {\"status\": \"not_checked\"}, \"completion\": \"not_completed\", \"error\": \"only the raw capability/observation scope is implemented\", \"expected_pins\": null, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": null, \"operation\": \"evaluate-record\", \"pins\": null, \"result\": null, \"scope\": \"admitted-only\", \"status\": \"unsupported\", \"versions\": {\"admission_policy_version\": null, \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 0}\n"
+    },
+    "error work limit": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.0.expected.json",
+        "--record",
+        "mixed.0.record.json",
+        "--max-work",
+        "50"
+      ],
+      "exit_code": 7,
+      "stderr": "compute_limit: deterministic work limit exceeded\n",
+      "stdout": "{\"admission\": {\"status\": \"not_checked\"}, \"completion\": \"not_completed\", \"error\": \"deterministic work limit exceeded\", \"expected_pins\": null, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 50}, \"method\": null, \"operation\": \"evaluate-record\", \"pins\": null, \"result\": null, \"scope\": \"raw\", \"status\": \"compute_limit\", \"versions\": {\"admission_policy_version\": null, \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 51}\n"
+    },
+    "evaluate alternative-faults 10": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "alternative-faults.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "alternative-faults.10.expected.json",
+        "--record",
+        "alternative-faults.10.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"758f2672dbf5206b6143b3514a93694730c1fae89571b1f5945bbe63fb072314\", \"model\": \"36035156f4a8ef8b5ca4d62b867de36b49847cdfe8ed4d4bbed836011ddbec2d\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"97a8223dff77eea8cd38cc7fcd2e45c4eaca52ef021e6362b860f4d6c4187d17\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"758f2672dbf5206b6143b3514a93694730c1fae89571b1f5945bbe63fb072314\", \"model\": \"36035156f4a8ef8b5ca4d62b867de36b49847cdfe8ed4d4bbed836011ddbec2d\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"97a8223dff77eea8cd38cc7fcd2e45c4eaca52ef021e6362b860f4d6c4187d17\"}, \"result\": {\"compatible_histories\": [\"f\", \"t\"], \"verdict\": \"UNRESOLVED\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 311}\n"
+    },
+    "evaluate mixed 0": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.0.expected.json",
+        "--record",
+        "mixed.0.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"result\": {\"compatible_histories\": [\"f\", \"g\", \"t\"], \"verdict\": \"UNRESOLVED\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 302}\n"
+    },
+    "evaluate mixed 1": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.1.expected.json",
+        "--record",
+        "mixed.1.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"43de3a417d75f4818c5a553268b80ce3a5805109a3bbc6b605e9fb0b8f50b485\"}, \"result\": {\"compatible_histories\": [\"t\"], \"verdict\": \"TRUE\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 308}\n"
+    },
+    "evaluate mixed 2": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.2.expected.json",
+        "--record",
+        "mixed.2.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4\"}, \"result\": {\"compatible_histories\": [\"g\"], \"verdict\": \"FALSE\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 308}\n"
+    },
+    "evaluate mixed 3": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.3.expected.json",
+        "--record",
+        "mixed.3.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"26a6ce94f8d2ece150a6caa06e71f7d032764e0638a47b58e868257bb3dea578\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"26a6ce94f8d2ece150a6caa06e71f7d032764e0638a47b58e868257bb3dea578\"}, \"result\": {\"compatible_histories\": [], \"verdict\": \"OUTSIDE_MODEL\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 307}\n"
+    },
+    "evaluate separated 2": {
+      "argv": [
+        "evaluate-record",
+        "--model",
+        "separated.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "separated.2.expected.json",
+        "--record",
+        "separated.2.record.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"e11ac4eccbdf85b6e41d3a47a47988b198ee996aa75f8789d2ae215d2f98de29\", \"model\": \"f0cc4633dcf23c76e12ec65923cb742a8958ca5104932dc6d532d0ae46b35fe0\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"complete-compatible-disagreement-criterion\", \"operation\": \"evaluate-record\", \"pins\": {\"claim\": \"25c3cd30526402fe57484e36a8e18dc4b5a8189d09a6fe1694de2e6786d594cb\", \"context\": \"e11ac4eccbdf85b6e41d3a47a47988b198ee996aa75f8789d2ae215d2f98de29\", \"model\": \"f0cc4633dcf23c76e12ec65923cb742a8958ca5104932dc6d532d0ae46b35fe0\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"68a90152c04505f5f2f397b31c13447056085e8176be9daa43b182b9d731b2e4\"}, \"result\": {\"compatible_histories\": [], \"verdict\": \"OUTSIDE_MODEL\"}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 244}\n"
+    },
+    "verify mixed 0 f": {
+      "argv": [
+        "verify-ambiguity",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.0.expected.json",
+        "--record",
+        "mixed.0.record.json",
+        "--certificate",
+        "mixed.0.f.certificate.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"supplied-witness-exposure-membership\", \"operation\": \"verify-ambiguity\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"result\": {\"raw_capability\": false, \"record_verdict\": \"UNRESOLVED\", \"valid\": true}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 393}\n"
+    },
+    "verify mixed 0 g": {
+      "argv": [
+        "verify-ambiguity",
+        "--model",
+        "mixed.model.json",
+        "--policy",
+        "policy.json",
+        "--expected",
+        "mixed.0.expected.json",
+        "--record",
+        "mixed.0.record.json",
+        "--certificate",
+        "mixed.0.g.certificate.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"admission\": {\"id\": \"declared-model\", \"status\": \"accepted\", \"version\": \"1\"}, \"completion\": \"completed\", \"expected_pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"limits\": {\"max_json_bytes_per_file\": 2097152, \"max_json_depth\": 32, \"max_json_nodes_per_value\": 200000, \"max_string_codepoints\": 4096, \"max_work\": 2000000}, \"method\": \"supplied-witness-exposure-membership\", \"operation\": \"verify-ambiguity\", \"pins\": {\"claim\": \"7abb00fd1bb24de952202e8e77417539ffbdf0172d910d8bbb259a9465d4fc91\", \"context\": \"4d142b142a1f2363a97ebce80a51c41306ef50aae4b0d35014e04c99d6169c4c\", \"model\": \"c2eb8e7d8e500f0cd6913ff277200d1d56a66a1bdea76cc7bb7fb9dd8a8b5389\", \"policy\": \"83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4\", \"record\": \"a37bbbb0764cc5bf8d8c251cb1c95e3d2e142934792916ccb362ceb5902d9f0b\"}, \"result\": {\"raw_capability\": false, \"record_verdict\": \"UNRESOLVED\", \"valid\": true}, \"scope\": \"raw\", \"status\": \"ok\", \"versions\": {\"admission_policy_version\": \"1\", \"implementation_version\": \"0.2.0.dev1\", \"schema_version\": \"wresearch-checker-input-1\", \"semantics_version\": \"finite-joint-identity-1\"}, \"work\": 393}\n"
+    }
+  }
+}

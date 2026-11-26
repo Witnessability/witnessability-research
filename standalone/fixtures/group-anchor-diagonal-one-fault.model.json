@@ -1,0 +1,81 @@
+{
+  "schema_version": "wresearch-checker-input-1",
+  "semantics_version": "finite-joint-group-1",
+  "model": {
+    "name": "tiny-group-anchor-diagonal-one-fault",
+    "claim": "declared binary proposition",
+    "binding": {
+      "generators": [
+        {
+          "d1": {
+            "0": "1",
+            "1": "0"
+          },
+          "d2": {
+            "0": "1",
+            "1": "0"
+          },
+          "anchor": {
+            "0": "1",
+            "1": "0"
+          }
+        }
+      ]
+    },
+    "histories": [
+      "h0",
+      "h1"
+    ],
+    "truth": {
+      "h0": false,
+      "h1": true
+    },
+    "domains": [
+      "d1",
+      "d2",
+      "anchor"
+    ],
+    "alphabets": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "joint": {
+      "h0": [
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "h1": [
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "faults": [
+      [],
+      [
+        "d1"
+      ],
+      [
+        "d2"
+      ],
+      [
+        "anchor"
+      ]
+    ]
+  }
+}

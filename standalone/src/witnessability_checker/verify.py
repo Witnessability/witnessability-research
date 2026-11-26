@@ -8,7 +8,7 @@ The CLI also binds the actual policy to those pins before invoking this module.
 """
 
 from .common import InvalidCertificate, InvalidInput, PinMismatch, Unsupported, digest
-from .context import SCHEMA_VERSION, SEMANTICS_VERSION, validate_expected
+from .context import SCHEMA_VERSION, validate_expected
 from .validation import exact_keys, validated_string
 
 
@@ -40,6 +40,8 @@ def verify_ambiguity(model, record, certificate, *, expected_pins, budget):
 
     Witness order is part of schema 1: false, then true.  Every admissible
     witness in that schema is accepted, not only the first enumeration result.
+    The certificate's semantics must be the model's. Under group binding the
+    honest record is checked against the saturated support the model holds.
     """
     budget.tick()
     if type(record) not in (tuple, list):
@@ -48,7 +50,7 @@ def verify_ambiguity(model, record, certificate, *, expected_pins, budget):
     exact_keys(certificate, {"schema_version", "semantics_version", "pins",
                              "record", "witnesses"}, "certificate")
     for field, supported in (("schema_version", SCHEMA_VERSION),
-                             ("semantics_version", SEMANTICS_VERSION)):
+                             ("semantics_version", model.semantics)):
         validated_string(certificate[field], f"certificate.{field}", nonempty=True)
         if certificate[field] != supported:
             raise Unsupported(f"unsupported certificate {field}")
@@ -62,7 +64,7 @@ def verify_ambiguity(model, record, certificate, *, expected_pins, budget):
               "record": digest(list(record), budget=budget),
               "policy": expected["policy"]}
     actual["context"] = digest({"schema_version": SCHEMA_VERSION,
-                                "semantics_version": SEMANTICS_VERSION,
+                                "semantics_version": model.semantics,
                                 "model": model_pin, "claim": claim_pin,
                                 "policy": expected["policy"]}, budget=budget)
     if expected != actual or embedded != actual:

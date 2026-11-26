@@ -8,15 +8,18 @@ This package runs the standalone finite Research Checker on the three synthetic 
 
 Use Python 3.12 or newer (the recorded run used CPython 3.12.14), Git and this package. No Python packages or private repositories are required.
 
-From the root of a checkout containing this package, run:
+The runner checks the Checker source files against the pinned modules at
+`4a37199f2a59b7ecd97055cfc1af5cb787a76265` and refuses to run on other code.
+Later commits changed those modules (implementation `0.2.0.dev2` added group
+binding), so from the root of a checkout containing this package, run it against
+a worktree of the pinned commit:
 
 ```sh
-python interop/event-absence-c1-checker/run.py --out runs/event-absence-c1
+git worktree add --detach ../checker-4a37199 4a37199f2a59b7ecd97055cfc1af5cb787a76265
+python interop/event-absence-c1-checker/run.py --checker-root ../checker-4a37199 --out runs/event-absence-c1
 ```
 
-The runner checks the current source files against the pinned Checker modules
-at `4a37199f2a59b7ecd97055cfc1af5cb787a76265`; unrelated repository additions do
-not change that source pin. CI runs this command on Python 3.12 and 3.13.
+CI checks out the pinned commit separately and runs this command on Python 3.12 and 3.13.
 
 Alternatively, with the package copied separately, acquire the pinned engine:
 

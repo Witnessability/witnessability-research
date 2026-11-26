@@ -1,0 +1,40 @@
+{
+  "schema_version": "wresearch-checker-input-1",
+  "semantics_version": "finite-joint-group-1",
+  "pins": {
+    "model": "93a15d85e448187c786319ee77dda8f5b440b23862939d9fd298291d8a18b4d6",
+    "claim": "881fa43cad340327db176a2a902421eeea7e10ae3ef0503f2f8fbd13b5108b9f",
+    "policy": "83cd116c0167ff994736ae53dd21e31b4e02037bdb934842a2f8f48251bb71b4",
+    "context": "363412b67b7798be91e2a26bb900cb6f6430d904b61de0958e05d633bdd1d9e1",
+    "record": "c22f7e61c81031ea5d7ab769fc6c522c4653936dc0879b063df37cfd123bc41f"
+  },
+  "record": [
+    "0",
+    "1",
+    "1"
+  ],
+  "witnesses": [
+    {
+      "history": "h0",
+      "honest": [
+        "1",
+        "1",
+        "1"
+      ],
+      "fault": [
+        "d1"
+      ]
+    },
+    {
+      "history": "h1",
+      "honest": [
+        "0",
+        "0",
+        "1"
+      ],
+      "fault": [
+        "d2"
+      ]
+    }
+  ]
+}

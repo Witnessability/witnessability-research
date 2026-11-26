@@ -22,6 +22,43 @@
       "records": {
         "10": "UNRESOLVED"
       }
+    },
+    "group-swap": {
+      "records": {
+        "A": "UNRESOLVED",
+        "B": "UNRESOLVED",
+        "none": "TRUE"
+      },
+      "raw_capability": false
+    },
+    "group-trivial": {
+      "records": {
+        "A": "FALSE",
+        "B": "TRUE",
+        "none": "TRUE"
+      },
+      "raw_capability": true
+    },
+    "group-anchor-diagonal": {
+      "records": {
+        "111": "FALSE",
+        "001": "TRUE",
+        "100": "OUTSIDE_MODEL"
+      },
+      "raw_capability": true
+    },
+    "group-anchor-diagonal-one-fault": {
+      "records": {
+        "100": "UNRESOLVED",
+        "011": "UNRESOLVED"
+      },
+      "raw_capability": false
+    },
+    "group-anchor-product": {
+      "records": {
+        "000": "UNRESOLVED"
+      },
+      "raw_capability": false
     }
   }
 }

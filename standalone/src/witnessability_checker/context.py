@@ -1,29 +1,37 @@
 """Versioned model/policy context and caller-supplied expected pin checks."""
 
 from .common import InvalidInput, Unsupported, digest
-from .model import parse_model
+from .model import GROUP_SEMANTICS, IDENTITY_SEMANTICS, parse_model
 from .validation import exact_keys, validate_json_value, validated_string
 
 SCHEMA_VERSION = "wresearch-checker-input-1"
-SEMANTICS_VERSION = "finite-joint-identity-1"
-IMPLEMENTATION_VERSION = "0.2.0.dev1"
+SEMANTICS_VERSION = IDENTITY_SEMANTICS
+GROUP_SEMANTICS_VERSION = GROUP_SEMANTICS
+SEMANTICS_VERSIONS = (SEMANTICS_VERSION, GROUP_SEMANTICS_VERSION)
+IMPLEMENTATION_VERSION = "0.2.0.dev2"
 ADMISSION_POLICY_ID = "declared-model"
 ADMISSION_POLICY_VERSION = "1"
 
 
 def validate_versions(raw):
-    for key, supported in (("schema_version", SCHEMA_VERSION),
-                           ("semantics_version", SEMANTICS_VERSION)):
+    for key, supported in (("schema_version", (SCHEMA_VERSION,)),
+                           ("semantics_version", SEMANTICS_VERSIONS)):
         validated_string(raw[key], key, nonempty=True)
-        if raw[key] != supported:
+        if raw[key] not in supported:
             raise Unsupported("unsupported " + key)
 
 
-def validate_document(raw, budget):
+def document_semantics(raw):
+    """Check the model envelope and its versions; return the semantics version."""
     exact_keys(raw, {"schema_version", "semantics_version", "model"}, "model document")
     validate_versions(raw)
+    return raw["semantics_version"]
+
+
+def validate_document(raw, budget):
+    semantics = document_semantics(raw)
     budget.tick(2)
-    return parse_model(raw["model"], budget)
+    return parse_model(raw["model"], budget, semantics=semantics)
 
 
 def validate_policy(raw, budget):

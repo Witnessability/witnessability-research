@@ -82,7 +82,7 @@ def main():
                                   for name in ['pip', 'setuptools', 'wheel']}
         run('standalone-tests', [sys.executable, '-m', 'unittest', 'discover',
             '-s', source/'standalone/tests', '-v'], source, source/'standalone/src')
-        test_count('standalone-tests', 38)
+        test_count('standalone-tests', 57)
         validation = source/'validation/r02-06'
         reference = validation/'third-checker'
         run('third-tests', [sys.executable, '-m', 'unittest', 'discover',
@@ -139,6 +139,54 @@ def main():
                     '--expected', fixtures/(model+'.capability.expected.json')], outside))
                 if report.get('status') != 'ok' or report['result']['capability'] is not expected:
                     raise RuntimeError('installed capability mismatch')
+            group = 'finite-joint-group-1'
+            for name, key, verdict in [('group-swap', 'A', 'UNRESOLVED'),
+                                       ('group-trivial', 'A', 'FALSE')]:
+                report = json.loads(run('evaluate-'+name, [python, '-I', '-m',
+                    'witnessability_checker', 'evaluate-record',
+                    '--model', fixtures/(name+'.model.json'), '--policy', fixtures/'policy.json',
+                    '--record', fixtures/f'{name}.{key}.record.json',
+                    '--expected', fixtures/f'{name}.{key}.expected.json'], outside))
+                if (report.get('status') != 'ok' or report['result']['verdict'] != verdict
+                        or report['versions']['semantics_version'] != group):
+                    raise RuntimeError('installed group record verdict mismatch')
+            for name, expected in [('group-swap', False), ('group-trivial', True)]:
+                report = json.loads(run('capability-'+name, [python, '-I', '-m',
+                    'witnessability_checker', 'check-capability',
+                    '--model', fixtures/(name+'.model.json'),
+                    '--policy', fixtures/'policy.json',
+                    '--expected', fixtures/(name+'.capability.expected.json')], outside))
+                if report.get('status') != 'ok' or report['result']['capability'] is not expected:
+                    raise RuntimeError('installed group capability mismatch')
+            report = json.loads(run('verify-group', [python, '-I', '-m',
+                'witnessability_checker', 'verify-ambiguity',
+                '--model', fixtures/'group-anchor-diagonal-one-fault.model.json',
+                '--policy', fixtures/'policy.json',
+                '--record', fixtures/'group-anchor-diagonal-one-fault.011.record.json',
+                '--expected', fixtures/'group-anchor-diagonal-one-fault.011.expected.json',
+                '--certificate', fixtures/'group-anchor-diagonal-one-fault.011.certificate.json'],
+                outside))
+            if report.get('status') != 'ok' or report['result']['valid'] is not True:
+                raise RuntimeError('installed group witness check mismatch')
+            # Backward compatibility: the C1 pairing's reports, recorded with the
+            # earlier implementation, may differ only in the implementation version.
+            c1 = source/'interop/event-absence-c1-checker'
+            recorded = json.loads((c1/'EXPECTED.json').read_text())
+            for case, old in sorted(recorded.items()):
+                new = json.loads(run('compatibility-'+case, [python, '-I', '-m',
+                    'witnessability_checker', 'evaluate-record',
+                    '--model', c1/'inputs/checker-model.json',
+                    '--policy', c1/'inputs/checker-policy.json',
+                    '--record', c1/'inputs/records'/(case+'.json'),
+                    '--expected', c1/'inputs/expected-pins'/(case+'.json'),
+                    '--scope', 'raw', '--max-work', '2000000'], outside))
+                versions = [dict(r['versions'], implementation_version=None)
+                            for r in (old, new)]
+                if ({**old, 'versions': versions[0]} != {**new, 'versions': versions[1]}
+                        or old['versions']['implementation_version'] == new['versions'][
+                            'implementation_version']):
+                    raise RuntimeError('a C1 report changed beyond its implementation version')
+            summary['c1_reports_equal_except_implementation_version'] = len(recorded)
             report = json.loads(run('console-entry-point', [temp/'venv/bin/witnessability-checker',
                 'evaluate-record', *common, '--record', fixtures/'mixed.1.record.json',
                 '--expected', fixtures/'mixed.1.expected.json'], outside))
@@ -167,6 +215,14 @@ raise SystemExit(main(json.loads(sys.argv[2])))
                     command += ['--certificate', str(fixtures/'mixed.0.f.certificate.json')]
                 run('imports-'+operation, [python, '-I', '-c', guard,
                     operation, json.dumps(command)], outside)
+            name = 'group-anchor-diagonal-one-fault'
+            command = ['verify-ambiguity', '--model', str(fixtures/(name+'.model.json')),
+                       '--policy', str(fixtures/'policy.json'),
+                       '--record', str(fixtures/(name+'.011.record.json')),
+                       '--expected', str(fixtures/(name+'.011.expected.json')),
+                       '--certificate', str(fixtures/(name+'.011.certificate.json'))]
+            run('imports-verify-group', [python, '-I', '-c', guard,
+                'verify-ambiguity', json.dumps(command)], outside)
         summary['status'] = 'PASS'
         summary['commands_passed'] = len(records)
     except Exception as exc:

@@ -8,7 +8,8 @@ import sys
 from .common import (AdmissionRejected, Budget, ComputeLimit, InvalidCertificate,
                      InvalidInput, MAX_WORK, PinMismatch, Unsupported)
 from .context import (IMPLEMENTATION_VERSION, SCHEMA_VERSION, SEMANTICS_VERSION,
-                      make_pins, validate_document, validate_expected, validate_policy)
+                      document_semantics, make_pins, validate_document, validate_expected,
+                      validate_policy)
 from .model import validate_record
 from .validation import (MAX_JSON_BYTES, MAX_JSON_DEPTH, MAX_JSON_NODES,
                          MAX_STRING_LENGTH, loads_strict)
@@ -70,6 +71,7 @@ def main(argv=None):
         if args.scope != "raw":
             raise Unsupported("only the raw capability/observation scope is implemented")
         doc = _read(args.model, budget)
+        report["versions"]["semantics_version"] = document_semantics(doc)
         model = validate_document(doc, budget)
         policy = validate_policy(_read(args.policy, budget), budget)
         report["versions"]["admission_policy_version"] = policy["version"]

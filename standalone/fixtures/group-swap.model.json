@@ -1,0 +1,58 @@
+{
+  "schema_version": "wresearch-checker-input-1",
+  "semantics_version": "finite-joint-group-1",
+  "model": {
+    "name": "tiny-group-swap",
+    "claim": "declared binary proposition",
+    "binding": {
+      "generators": [
+        {
+          "entry": {
+            "A": "B",
+            "B": "A"
+          }
+        }
+      ]
+    },
+    "histories": [
+      "no-entry",
+      "to-A",
+      "to-B"
+    ],
+    "truth": {
+      "no-entry": true,
+      "to-A": false,
+      "to-B": true
+    },
+    "domains": [
+      "entry"
+    ],
+    "alphabets": [
+      [
+        "none",
+        "A",
+        "B"
+      ]
+    ],
+    "joint": {
+      "no-entry": [
+        [
+          "none"
+        ]
+      ],
+      "to-A": [
+        [
+          "A"
+        ]
+      ],
+      "to-B": [
+        [
+          "B"
+        ]
+      ]
+    },
+    "faults": [
+      []
+    ]
+  }
+}
